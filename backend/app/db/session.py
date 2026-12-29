@@ -15,8 +15,6 @@ SessionLocal=sessionmaker(
     autoflush=False
 )
 
-
-Base.metadata.create_all(bind=engine)
 print("Registered tables:", Base.metadata.tables.keys())
  
 def get_db():

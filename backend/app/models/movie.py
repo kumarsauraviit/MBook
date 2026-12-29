@@ -1,5 +1,5 @@
 from datetime import date, datetime
-
+from sqlalchemy import ForeignKey
 from sqlalchemy import Boolean, Date, DateTime, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -8,7 +8,10 @@ from app.db.base import Base
 
 class Movie(Base):
     __tablename__ = "movies"
-
+    created_by_id: Mapped[int] = mapped_column(
+    ForeignKey("users.id"),
+    nullable=False
+)
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
@@ -48,7 +51,7 @@ class Movie(Base):
         server_default=func.now(),
         nullable=False,
     )
-
+    created_by = relationship("User")
     genres = relationship(
         "Genre",
         secondary="movie_genres",
