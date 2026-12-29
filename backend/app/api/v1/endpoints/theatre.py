@@ -6,6 +6,10 @@ from sqlalchemy.orm import Session
 from app.schemas.theatre import TheatreResponse, TheatreCreate, TheatreUpdate
 from app.models.user import User
 from app.models.theatres import Theatre
+from app.models.screens import Screen
+from app.schemas.screen import (
+    ScreenResponse,
+)
 router=APIRouter()
 @router.post("/add",response_model=TheatreResponse,status_code=201)
 def create_theatre(
@@ -22,6 +26,21 @@ def create_theatre(
     db.refresh(new_theatre)
     return new_theatre
 
+
+
+@router.get(
+    "/theatres/{theatre_id}/screens",
+    response_model=list[ScreenResponse]
+)
+def get_theatre_screens(
+    theatre_id: int,
+    db: Session = Depends(get_db)
+):
+    statement = select(Screen).where(
+        Screen.theatre_id == theatre_id
+    )
+
+    return db.execute(statement).scalars().all()
 @router.get("/{theatre_id}",response_model=TheatreResponse)
 def get_theatre_by_id(
     theatre_id:int,
