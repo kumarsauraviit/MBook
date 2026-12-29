@@ -69,6 +69,7 @@ def delete_movie(
 
     return None
 
+
 @router.patch("/{movie_id}",response_model=MovieResponse)
 def update_movie(
     movie_id: int,

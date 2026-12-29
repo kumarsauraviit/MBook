@@ -2,13 +2,17 @@ from datetime import datetime
 
 from sqlalchemy import DateTime, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-
+from sqlalchemy import ForeignKey
 from app.db.base import Base
 
 
 class Theatre(Base):
     __tablename__ = "theatres"
 
+    created_by_id: Mapped[int] = mapped_column(
+    ForeignKey("users.id"),
+    nullable=False
+)
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
@@ -40,7 +44,7 @@ class Theatre(Base):
         server_default=func.now(),
         nullable=False,
     )
-
+    created_by = relationship("User")
     screens = relationship(
         "Screen",
         back_populates="theatre",
