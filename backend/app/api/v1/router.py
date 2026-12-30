@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints import health,auth,movie,theatre,screen,genre, movie_genre
+from app.api.v1.endpoints import health,auth,movie,theatre,screen,genre, movie_genre,showtime,screen,seat
 api_router = APIRouter()
 
 api_router.include_router(
@@ -36,4 +36,19 @@ api_router.include_router(
     movie_genre.router,
     prefix="/movie-genre",
     tags=["Movie Genres"]
+)
+api_router.include_router(
+    showtime.router,
+    prefix="/showtime",
+    tags=["Showtime"]
+)
+api_router.include_router(
+    screen.router,
+    prefix="/screen",
+    tags=["Screen"]
+)
+api_router.include_router(
+    seat.router,
+    prefix="/seat",
+    tags=["Seat"]
 )
