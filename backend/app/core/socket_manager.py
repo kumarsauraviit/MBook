@@ -1,5 +1,6 @@
 import socketio
-
+from anyio import to_thread
+from app.services.showtime_service import showtime_exists
 sio = socketio.AsyncServer(
     async_mode="asgi"
 )
@@ -24,6 +25,20 @@ async def join_showtime(sid,data):
             "success":False,
             "message":"Invalid showtime_id"
         }
+    exists=await to_thread.run_sync(showtime_exists,showtime_id)
+    if not exists:
+        return {
+            "success": False,
+            "message": "Showtime not found"
+        }
+        room = f"showtime_{showtime_id}"
+
+    await sio.enter_room(sid, room)
+
+    return {
+        "success": True,
+        "room": room
+    }
     room=f"showtime_{showtime_id}"
     await sio.enter_room(sid,room)
     print(f"{sid} joined {room}")
@@ -31,6 +46,9 @@ async def join_showtime(sid,data):
         "success":True,
         "room":room
     }
+
+
+
 
 @sio.on("leave_showtime")
 async def leave_showtime(sid,data):

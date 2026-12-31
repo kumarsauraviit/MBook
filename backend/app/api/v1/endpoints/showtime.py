@@ -11,10 +11,10 @@ from app.models.user import User
 from app.models.movie import Movie
 from app.models.screens import Screen
 from app.models.theatres import Theatre
-from app.models.seats import Seat
 from app.models.showtimes import Showtime
 from app.models.showtime_seats import ShowtimeSeat
-
+from app.models.seats import Seat
+from app.schemas.showtime_seat import ShowtimeSeatResponse
 from app.schemas.showtime import ShowtimeCreate, ShowtimeResponse
 
 from app.schemas.showtime import (
