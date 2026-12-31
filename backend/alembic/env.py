@@ -13,6 +13,8 @@ from app.models.seats import Seat
 from app.models.showtimes import Showtime
 from app.models.showtime_seats import ShowtimeSeat
 
+from app.models.bookings import Booking
+from app.models.booking_seats import BookingSeat
 target_metadata = Base.metadata
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool

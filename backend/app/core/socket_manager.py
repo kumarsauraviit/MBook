@@ -47,9 +47,6 @@ async def join_showtime(sid,data):
         "room":room
     }
 
-
-
-
 @sio.on("leave_showtime")
 async def leave_showtime(sid,data):
 
