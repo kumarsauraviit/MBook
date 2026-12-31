@@ -30,7 +30,7 @@ api_router.include_router(
 api_router.include_router(
     genre.router,
     prefix="/genre",
-    tags=["screen"]
+    tags=["genre"]
 )
 api_router.include_router(
     movie_genre.router,

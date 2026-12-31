@@ -30,3 +30,36 @@ class ShowtimeResponse(BaseModel):
     end_time: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class ShowtimeUpdate(BaseModel):
+    movie_id: int | None = None
+    start_time: datetime | None = None
+    end_time: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_timing(self):
+        if self.start_time is not None:
+            if self.start_time.tzinfo is None:
+                raise ValueError("start_time must be timezone-aware")
+
+        if self.end_time is not None:
+            if self.end_time.tzinfo is None:
+                raise ValueError("end_time must be timezone-aware")
+
+        if (
+            self.start_time is not None
+            and self.end_time is not None
+            and self.end_time <= self.start_time
+        ):
+            raise ValueError("end_time must be after start_time")
+
+        return self
+
+class ShowtimeResponse(BaseModel):
+    id: int
+    movie_id: int
+    screen_id: int
+    start_time: datetime
+    end_time: datetime
+
+    model_config = ConfigDict(from_attributes=True)

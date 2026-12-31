@@ -11,7 +11,7 @@ from app.models.user import User
 from app.api.dependencies import get_current_user
 
 
-router = APIRouter(prefix="/genres", tags=["Genres"])
+router = APIRouter()
 
 
 @router.post(
