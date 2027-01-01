@@ -118,6 +118,7 @@ def create_booking(
 
             if (
                 seat.status != "AVAILABLE"
+                or seat.current_booking_id is not None
                 or seat.seat_id not in active_seat_ids
             ):
                 unavailable_seats.append(seat.id)
@@ -164,6 +165,9 @@ def create_booking(
 
             seat.status = "HELD"
             seat.hold_expires_at = expires_at
+            
+            # New change
+            seat.current_booking_id = booking.id
 
             booking_seat = BookingSeat(
                 booking_id=booking.id,
@@ -369,6 +373,7 @@ def cancel_booking(
 
             if (
                 seat.status != "HELD"
+                or seat.current_booking_id != booking.id
                 or seat.hold_expires_at != booking.expires_at
             ):
                 raise HTTPException(
@@ -384,7 +389,8 @@ def cancel_booking(
 
             seat.status = "AVAILABLE"
             seat.hold_expires_at = None
-
+            # New change
+            seat.current_booking_id = None
             updated_seats.append({
                 "showtime_seat_id": seat.id,
                 "status": "AVAILABLE",

@@ -4,14 +4,14 @@ import time
 
 from collections import Counter
 URL = "http://localhost:5000/api/v1/bookings/"
-TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk4NzgxNzI2fQ.c_ZrLCCuUdSdeg1blDuYFXIONIZZBkj8g25kZBuFrnI"
-TOTAL_REQUESTS = 80
+TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk4ODA3OTQ5fQ._z14tI6koXcNAcnIOqUh6YoysE-rRZXibaEWeHo8Hi4"
+TOTAL_REQUESTS = 20
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}"
 }
 PAYLOAD = {
-    "showtime_id": 1,
-    "showtime_seat_ids": [18]
+    "showtime_id": 4,
+    "showtime_seat_ids": [67]
 }
 
 async def book_seat(client, request_id):

@@ -35,6 +35,11 @@ class ShowtimeSeat(Base):
         nullable=False,
         index=True,
     )
+    current_booking_id: Mapped[int | None] = mapped_column(
+    ForeignKey("bookings.id"),
+    nullable=True,
+    index=True
+)
     status: Mapped[str] = mapped_column(
         String(20),
         default=ShowtimeSeatStatus.AVAILABLE.value,

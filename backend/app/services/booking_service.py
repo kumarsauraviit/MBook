@@ -100,6 +100,7 @@ def expire_pending_bookings(batch_size: int = 50):
                     seat is None
                     or seat.showtime_id != booking.showtime_id
                     or seat.status != "HELD"
+                    or seat.current_booking_id != booking.id
                     or seat.hold_expires_at != booking.expires_at
                     for seat in reserved_seats
                 ):
@@ -119,7 +120,8 @@ def expire_pending_bookings(batch_size: int = 50):
 
                     seat.status = "AVAILABLE"
                     seat.hold_expires_at = None
-
+                    # New change
+                    seat.current_booking_id = None
                     updated_seats.append({
                         "showtime_seat_id": seat.id,
                         "status": "AVAILABLE",
