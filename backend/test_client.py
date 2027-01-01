@@ -11,12 +11,12 @@ async def connect():
 
     print("Connected")
 
-    response = await sio.call(
-        "join_showtime",
-        {"showtime_id": SHOWTIME_ID}
-    )
+    # response = await sio.call(
+    #     "join_showtime",
+    #     {"showtime_id": SHOWTIME_ID}
+    # )
 
-    print(response)
+    # print(response)
 
 
 @sio.event
